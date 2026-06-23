@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hayyy Dips, ada hadiah buat kamu 🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF8F2;
+    --blush:#F7E4E4;
+    --blush-deep:#EFC9CE;
+    --sage:#A8C3A0;
+    --sage-deep:#7FA075;
+    --gold:#E8B86D;
+    --plum:#5C4258;
+    --plum-soft:#8A6E84;
+    --white:#FFFFFF;
+
+    --night-top:#0B0F2E;
+    --night-mid:#171B45;
+    --night-bottom:#2A1E4D;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{
+    width:100%;
+    overflow-x:hidden;
+    background:var(--cream);
+    font-family:'Poppins',sans-serif;
+    color:var(--plum);
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  .app{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    overflow:hidden;
+  }
+
+  /* ================= SCREEN MANAGEMENT ================= */
+  .screen{
+    position:absolute;
+    inset:0;
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    transition:transform .85s cubic-bezier(.65,0,.35,1), opacity .7s ease;
+  }
+
+  #screen-hello{
+    transform:translateX(0);
+    z-index:2;
+  }
+
+  #screen-garden{
+    transform:translateX(100%);
+    z-index:1;
+  }
+
+  .app.go-next #screen-hello{
+    transform:translateX(-100%);
+  }
+  .app.go-next #screen-garden{
+    transform:translateX(0%);
+  }
+
+  /* ================= SCREEN 1: HELLO ================= */
+  #screen-hello{
+    background:
+      radial-gradient(circle at 18% 12%, rgba(232,184,109,0.35), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(168,195,160,0.3), transparent 50%),
+      linear-gradient(160deg, var(--cream) 0%, var(--blush) 65%, var(--blush-deep) 100%);
+    justify-content:center;
+    align-items:center;
+    padding:8vh 7vw;
+    text-align:center;
+  }
+
+  .hello-content{
+    position:relative;
+    z-index:3;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .eyebrow{
+    font-size:.72rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    font-weight:600;
+    margin-bottom:18px;
+    opacity:0;
+    animation:fadeUp .8s ease forwards;
+    animation-delay:.15s;
+  }
+
+  .hayyy{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:clamp(2.7rem, 13vw, 4.3rem);
+    line-height:1;
+    color:var(--plum);
+    letter-spacing:-.01em;
+    opacity:0;
+    animation:popIn .9s cubic-bezier(.2,.9,.25,1.2) forwards;
+    animation-delay:.3s;
+    text-shadow:0 2px 0 rgba(255,255,255,0.4);
+  }
+
+  .hayyy .dot-y{
+    color:var(--gold);
+  }
+
+  .sub-message{
+    margin-top:28px;
+    font-size:clamp(1rem, 4vw, 1.15rem);
+    line-height:1.75;
+    color:var(--plum-soft);
+    max-width:320px;
+    font-weight:400;
+    opacity:0;
+    animation:fadeUp .8s ease forwards;
+    animation-delay:.7s;
+  }
+
+  .sub-message strong{
+    color:var(--plum);
+    font-weight:600;
+  }
+
+  .gift-line{
+    margin-top:22px;
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.15rem, 4.6vw, 1.4rem);
+    color:var(--sage-deep);
+    opacity:0;
+    animation:fadeUp .8s ease forwards;
+    animation-delay:1s;
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(14px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  @keyframes popIn{
+    0%{opacity:0; transform:scale(.7) translateY(20px);}
+    60%{opacity:1;}
+    100%{opacity:1; transform:scale(1) translateY(0);}
+  }
+
+  .next-btn{
+    margin-top:46px;
+    position:relative;
+    z-index:3;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 38px;
+    border:none;
+    border-radius:999px;
+    background:linear-gradient(135deg, var(--gold), #d9a25c);
+    color:var(--white);
+    font-family:'Poppins',sans-serif;
+    font-size:1rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    cursor:pointer;
+    box-shadow:0 10px 28px rgba(216,150,70,0.4), 0 2px 6px rgba(92,66,88,0.12);
+    opacity:0;
+    animation:fadeUp .8s ease forwards, breathe 2.6s ease-in-out infinite;
+    animation-delay:1.3s, 2.1s;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .next-btn:active{
+    transform:scale(.95);
+    box-shadow:0 6px 16px rgba(216,150,70,0.35);
+  }
+  @keyframes breathe{
+    0%,100%{transform:translateY(0) scale(1);}
+    50%{transform:translateY(-4px) scale(1.025);}
+  }
+  .next-btn svg{
+    width:18px;height:18px;
+    transition:transform .25s ease;
+  }
+  .next-btn:active svg{transform:translateX(4px);}
+
+  .hint-text{
+    margin-top:16px;
+    font-size:.78rem;
+    color:var(--plum-soft);
+    opacity:0;
+    animation:fadeUp .8s ease forwards;
+    animation-delay:1.6s;
+    letter-spacing:.02em;
+  }
+
+  /* floating ambient petals on hello screen */
+  .ambient-petal{
+    position:absolute;
+    z-index:1;
+    opacity:.55;
+    animation:floaty linear infinite;
+  }
+  @keyframes floaty{
+    from{transform:translateY(110vh) rotate(0deg);}
+    to{transform:translateY(-10vh) rotate(360deg);}
+  }
+
+  /* ================= SCREEN 2: GARDEN (NIGHT GLOW) ================= */
+  #screen-garden{
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,233,180,0.12), transparent 55%),
+      linear-gradient(180deg, var(--night-top) 0%, var(--night-mid) 45%, var(--night-bottom) 100%);
+    justify-content:flex-end;
+    overflow:hidden;
+  }
+
+  .stars{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+  }
+  .star{
+    position:absolute;
+    border-radius:50%;
+    background:#fff;
+    animation:twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.25; transform:scale(1);}
+    50%{opacity:1; transform:scale(1.3);}
+  }
+
+  .garden-sky-glow{
+    position:absolute;
+    top:-6%;
+    left:50%;
+    transform:translateX(-50%);
+    width:140vw;
+    height:42vh;
+    background:radial-gradient(circle, rgba(120,140,255,0.18), rgba(120,140,255,0) 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .garden-header{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    padding:6vh 8vw 1.5vh;
+  }
+
+  .garden-eyebrow{
+    font-size:.7rem;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:#C9B6F0;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+
+  .garden-title{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-style:italic;
+    font-size:clamp(1.6rem, 6.6vw, 2.2rem);
+    color:#FBF5FF;
+    line-height:1.25;
+    text-shadow:0 0 18px rgba(160,150,255,0.35);
+  }
+
+  .garden-sub{
+    margin-top:10px;
+    font-size:.9rem;
+    color:#B9AEDD;
+    line-height:1.6;
+    max-width:300px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .meadow{
+    position:relative;
+    flex:1;
+    width:100%;
+    min-height:66vh;
+  }
+
+  .meadow-ground{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:30%;
+    background:linear-gradient(180deg, #100C28 0%, #0B0820 70%, #07061a 100%);
+    border-radius:50% 50% 0 0 / 14% 14% 0 0;
+    z-index:1;
+    box-shadow:0 -30px 60px rgba(120,90,220,0.12) inset;
+  }
+
+  .flower-field{
+    position:absolute;
+    bottom:4%;
+    left:0;
+    width:100%;
+    height:84%;
+    z-index:2;
+  }
+
+  .flower{
+    position:absolute;
+    bottom:0;
+    transform-origin:bottom center;
+    animation-name:sway;
+    animation-timing-function:ease-in-out;
+    animation-iteration-count:infinite;
+  }
+
+  @keyframes sway{
+    0%{transform:rotate(-6deg);}
+    50%{transform:rotate(7deg);}
+    100%{transform:rotate(-6deg);}
+  }
+
+  .flower svg{
+    display:block;
+  }
+
+  .grass-blade{
+    position:absolute;
+    bottom:0;
+    transform-origin:bottom center;
+    animation-name:swayGrass;
+    animation-timing-function:ease-in-out;
+    animation-iteration-count:infinite;
+    z-index:1;
+  }
+  @keyframes swayGrass{
+    0%{transform:rotate(-9deg);}
+    50%{transform:rotate(10deg);}
+    100%{transform:rotate(-9deg);}
+  }
+
+  /* falling petals over the whole garden */
+  .falling-petal{
+    position:absolute;
+    top:-5%;
+    z-index:6;
+    opacity:.9;
+    animation:fall linear infinite;
+    pointer-events:none;
+  }
+  @keyframes fall{
+    0%{transform:translate(0,0) rotate(0deg); opacity:0;}
+    8%{opacity:.9;}
+    100%{transform:translate(var(--drift,30px), 120vh) rotate(380deg); opacity:0;}
+  }
+
+  /* drifting glow motes for extra magic */
+  .glow-mote{
+    position:absolute;
+    border-radius:50%;
+    z-index:6;
+    pointer-events:none;
+    filter:blur(.5px);
+    animation:moteDrift ease-in-out infinite;
+  }
+  @keyframes moteDrift{
+    0%,100%{transform:translateY(0) translateX(0); opacity:.3;}
+    50%{transform:translateY(-26px) translateX(10px); opacity:.95;}
+  }
+
+  .back-btn{
+    position:absolute;
+    top:5vh;
+    left:6vw;
+    z-index:10;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 4px 14px rgba(0,0,0,0.25);
+  }
+  .back-btn svg{width:18px;height:18px;color:#FBF5FF;}
+
+  .closing-note{
+    position:relative;
+    z-index:5;
+    text-align:center;
+    padding:0 9vw 7vh;
+  }
+
+  .closing-note p{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:1.02rem;
+    color:#FBF5FF;
+    line-height:1.7;
+    text-shadow:0 0 14px rgba(160,150,255,0.3);
+  }
+
+  .closing-note span{
+    display:block;
+    margin-top:6px;
+    font-family:'Poppins',sans-serif;
+    font-style:normal;
+    font-size:.82rem;
+    color:#B9AEDD;
+    font-weight:400;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .flower, .grass-blade, .ambient-petal, .falling-petal, .next-btn, .star, .glow-mote{
+      animation:none !important;
+    }
+  }
+
+  @media (min-width:520px){
+    .app{max-width:430px; margin:0 auto; box-shadow:0 0 60px rgba(92,66,88,0.15);}
+  }
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ SCREEN 1: HALLO ============ -->
+  <section class="screen" id="screen-hello">
+
+    <!-- ambient floating petals -->
+    <svg class="ambient-petal" style="left:8%; width:22px; animation-duration:11s; animation-delay:0s;" viewBox="0 0 32 32"><path d="M16 2C20 8 26 10 26 16C26 22 20 28 16 30C12 28 6 22 6 16C6 10 12 8 16 2Z" fill="#EFC9CE"/></svg>
+    <svg class="ambient-petal" style="left:80%; width:16px; animation-duration:14s; animation-delay:2s;" viewBox="0 0 32 32"><path d="M16 2C20 8 26 10 26 16C26 22 20 28 16 30C12 28 6 22 6 16C6 10 12 8 16 2Z" fill="#E8B86D"/></svg>
+    <svg class="ambient-petal" style="left:62%; width:19px; animation-duration:9s; animation-delay:4s;" viewBox="0 0 32 32"><path d="M16 2C20 8 26 10 26 16C26 22 20 28 16 30C12 28 6 22 6 16C6 10 12 8 16 2Z" fill="#A8C3A0"/></svg>
+    <svg class="ambient-petal" style="left:25%; width:14px; animation-duration:13s; animation-delay:1s;" viewBox="0 0 32 32"><path d="M16 2C20 8 26 10 26 16C26 22 20 28 16 30C12 28 6 22 6 16C6 10 12 8 16 2Z" fill="#EFC9CE"/></svg>
+
+    <div class="hello-content">
+      <div class="eyebrow">buat kamu, hari ini</div>
+      <h1 class="hayyy">HAYYY DIPS<span class="dot-y">!!!</span></h1>
+      <p class="sub-message">
+        How's ur day? Hari ini pasti lagi <strong>berat & sibuk</strong> banget yah.
+      </p>
+      <p class="gift-line">aku ada hadiah buat kamu nih 🎁</p>
+
+      <button class="next-btn" id="nextBtn" type="button">
+        <span>Lihat hadiahnya</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <div class="hint-text">ketuk untuk lanjut →</div>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 2: TAMAN BUNGA ============ -->
+  <section class="screen" id="screen-garden">
+    <div class="stars" id="stars"></div>
+    <div class="garden-sky-glow"></div>
+
+    <button class="back-btn" id="backBtn" type="button" aria-label="kembali">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+    </button>
+
+    <div class="garden-header">
+      <div class="garden-eyebrow">hadiahnya adalah</div>
+      <h2 class="garden-title">taman cahaya<br>yang mekar untukmu 🌸</h2>
+      <p class="garden-sub">semoga seindah ini juga harimu, pelan-pelan ya, gapapa kok kalau capek.</p>
+    </div>
+
+    <div class="meadow" id="meadow">
+      <!-- flowers + grass injected by JS -->
+      <div class="meadow-ground"></div>
+      <div class="flower-field" id="flowerField"></div>
+    </div>
+
+    <div class="closing-note">
+      <p>"kamu udah hebat sejauh ini."
+        <span>— dari aku, buat kamu 💛</span>
+      </p>
+    </div>
+
+    <!-- falling petals + glow motes injected by JS -->
+  </section>
+
+</div>
+
+<script>
+(function(){
+  const app = document.getElementById('app');
+  const nextBtn = document.getElementById('nextBtn');
+  const backBtn = document.getElementById('backBtn');
+
+  nextBtn.addEventListener('click', () => {
+    app.classList.add('go-next');
+  });
+  backBtn.addEventListener('click', () => {
+    app.classList.remove('go-next');
+  });
+
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  // ---------- STARS ----------
+  const starsContainer = document.getElementById('stars');
+  for(let i=0;i<55;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = rand(1,2.6);
+    s.style.width = size+'px';
+    s.style.height = size+'px';
+    s.style.left = rand(0,100)+'%';
+    s.style.top = rand(0,62)+'%';
+    s.style.animationDuration = rand(1.8,4)+'s';
+    s.style.animationDelay = rand(0,4)+'s';
+    starsContainer.appendChild(s);
+  }
+
+  // ---------- GLOWING FLOWER SVG LIBRARY ----------
+  // Each flower has a soft glow halo (blurred duplicate) behind a crisp gradient-lit version,
+  // mimicking the luminous, glassy look from the reference image.
+  let glowIdCounter = 0;
+
+  function glowDefs(id, colorA, colorB){
+    return `
+    <defs>
+      <radialGradient id="petalGlow${id}" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="${colorA}" stop-opacity="1"/>
+        <stop offset="100%" stop-color="${colorB}" stop-opacity="1"/>
+      </radialGradient>
+      <filter id="blurHalo${id}" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="4.2"/>
+      </filter>
+    </defs>`;
+  }
+
+  function bellFlower(size, colorA, colorB, leafColor, stemH){
+    const id = ++glowIdCounter;
+    const petals = [];
+    const n = 5;
+    for(let i=0;i<n;i++){
+      const angle = (360/n)*i;
+      petals.push(`<path d="M0 0 C 7 -10, 7 -24, 0 -34 C -7 -24, -7 -10, 0 0Z" fill="url(#petalGlow${id})" transform="rotate(${angle})"/>`);
+    }
+    return `
+    <svg width="${size}" height="${size*2.1}" viewBox="-40 -120 80 ${stemH+40}" overflow="visible">
+      ${glowDefs(id, colorA, colorB)}
+      <line x1="0" y1="-34" x2="0" y2="${stemH-34}" stroke="${leafColor}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.35-34} Q -16 ${stemH*0.42-34} -22 ${stemH*0.3-34}" stroke="${leafColor}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.6-34} Q 16 ${stemH*0.68-34} 22 ${stemH*0.56-34}" stroke="${leafColor}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g filter="url(#blurHalo${id})" opacity="0.55">
+        <g transform="scale(1.25)">${petals.join('')}</g>
+      </g>
+      <g>${petals.join('')}</g>
+      <circle cx="0" cy="-4" r="5.5" fill="#FFF6D6"/>
+    </svg>`;
+  }
+
+  function starFlower(size, colorA, colorB, leafColor, stemH){
+    const id = ++glowIdCounter;
+    const petals = [];
+    const n = 6;
+    for(let i=0;i<n;i++){
+      const angle = (360/n)*i;
+      petals.push(`<ellipse cx="0" cy="-16" rx="5" ry="14" fill="url(#petalGlow${id})" transform="rotate(${angle})"/>`);
+    }
+    return `
+    <svg width="${size}" height="${size*2.1}" viewBox="-40 -110 80 ${stemH+30}" overflow="visible">
+      ${glowDefs(id, colorA, colorB)}
+      <line x1="0" y1="-4" x2="0" y2="${stemH-4}" stroke="${leafColor}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.32-4} Q -18 ${stemH*0.4-4} -24 ${stemH*0.26-4}" stroke="${leafColor}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.58-4} Q 18 ${stemH*0.66-4} 24 ${stemH*0.52-4}" stroke="${leafColor}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g filter="url(#blurHalo${id})" opacity="0.6">
+        <g transform="scale(1.3)">${petals.join('')}</g>
+      </g>
+      <g>${petals.join('')}</g>
+      <circle cx="0" cy="-4" r="6" fill="#FFF6D6"/>
+    </svg>`;
+  }
+
+  function tulipGlow(size, colorA, colorB, leafColor, stemH){
+    const id = ++glowIdCounter;
+    const bulb = `<path d="M-16 -30 C-16 -54 -8 -70 0 -70 C8 -70 16 -54 16 -30 C16 -20 8 -28 0 -20 C-8 -28 -16 -20 -16 -30Z" fill="url(#petalGlow${id})"/>`;
+    return `
+    <svg width="${size}" height="${size*2.2}" viewBox="-40 -120 80 ${stemH+40}" overflow="visible">
+      ${glowDefs(id, colorA, colorB)}
+      <line x1="0" y1="-20" x2="0" y2="${stemH-20}" stroke="${leafColor}" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.3-20} Q -18 ${stemH*0.38-20} -24 ${stemH*0.24-20}" stroke="${leafColor}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.55-20} Q 18 ${stemH*0.63-20} 24 ${stemH*0.5-20}" stroke="${leafColor}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      <g filter="url(#blurHalo${id})" opacity="0.5">
+        <g transform="scale(1.2)">${bulb}</g>
+      </g>
+      ${bulb}
+    </svg>`;
+  }
+
+  function daisyGlow(size, colorA, colorB, leafColor, stemH){
+    const id = ++glowIdCounter;
+    const petals = [];
+    const n = 9;
+    for(let i=0;i<n;i++){
+      const angle = (360/n)*i;
+      petals.push(`<ellipse cx="0" cy="-13" rx="5" ry="13" fill="url(#petalGlow${id})" transform="rotate(${angle})"/>`);
+    }
+    return `
+    <svg width="${size}" height="${size*2}" viewBox="-38 -100 76 ${stemH+28}" overflow="visible">
+      ${glowDefs(id, colorA, colorB)}
+      <line x1="0" y1="0" x2="0" y2="${stemH}" stroke="${leafColor}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 ${stemH*0.3} Q -16 ${stemH*0.38} -22 ${stemH*0.24}" stroke="${leafColor}" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g filter="url(#blurHalo${id})" opacity="0.55">
+        <g transform="scale(1.25)">${petals.join('')}</g>
+      </g>
+      <g>${petals.join('')}</g>
+      <circle cx="0" cy="0" r="7" fill="#FFE9A8"/>
+    </svg>`;
+  }
+
+  // Color palette tuned to a glowing twilight garden — jewel tones that pop on a dark background
+  const flowerVariants = [
+    ()=>bellFlower(rand(46,60), '#9FE8FF', '#3D8FE0', '#3FAE5C', rand(72,96)),
+    ()=>bellFlower(rand(46,60), '#FFC9EC', '#E0599F', '#3FAE5C', rand(72,96)),
+    ()=>starFlower(rand(50,64), '#D8B8FF', '#8B4FE0', '#3FAE5C', rand(76,100)),
+    ()=>starFlower(rand(50,64), '#FFE3A6', '#E89B3D', '#3FAE5C', rand(76,100)),
+    ()=>tulipGlow(rand(44,56), '#FF9FC4', '#E0497F', '#3FAE5C', rand(70,92)),
+    ()=>tulipGlow(rand(44,56), '#B6FFD9', '#3FC98A', '#2E8F50', rand(70,92)),
+    ()=>daisyGlow(rand(48,62), '#FFFFFF', '#BFD9FF', '#3FAE5C', rand(74,98)),
+    ()=>daisyGlow(rand(48,62), '#FFE0F0', '#FF8FC0', '#3FAE5C', rand(74,98)),
+    ()=>starFlower(rand(40,50), '#AFFFEF', '#3DC9C9', '#2E8F50', rand(60,80)),
+  ];
+
+  const flowerField = document.getElementById('flowerField');
+
+  // ---------- GRASS BLADES (dense base layer) ----------
+  for(let i=0;i<46;i++){
+    const blade = document.createElement('div');
+    blade.className='grass-blade';
+    const left = rand(0,100);
+    const h = rand(26,52);
+    const hue = Math.random()>0.5 ? '#1E7A45' : '#175C36';
+    blade.style.left = left+'%';
+    blade.style.animationDuration = rand(2.2,3.6)+'s';
+    blade.style.animationDelay = '-'+rand(0,3)+'s';
+    blade.innerHTML = `<svg width="10" height="${h}" viewBox="0 0 10 ${h}"><path d="M5 ${h} C2 ${h*0.5} 4 ${h*0.2} 5 0 C6 ${h*0.2} 8 ${h*0.5} 5 ${h}Z" fill="${hue}"/></svg>`;
+    flowerField.appendChild(blade);
+  }
+
+  // ---------- DENSE GLOWING FLOWER FIELD, 3 DEPTH LAYERS ----------
+  const layerConfigs = [
+    { count: 9,  scale:0.62, opacity:0.5,  bottomRange:[0,5],   swayRange:[3.4,4.4], z:2 },
+    { count: 11, scale:0.85, opacity:0.78, bottomRange:[1,9],   swayRange:[2.6,3.6], z:3 },
+    { count: 10, scale:1.05, opacity:1,    bottomRange:[0,7],   swayRange:[2.0,3.0], z:4 }
+  ];
+
+  const totalSlots = layerConfigs.reduce((sum,l)=>sum+l.count,0);
+  let leftPositions = [];
+  for(let i=0;i<totalSlots;i++){
+    leftPositions.push((i/(totalSlots-1))*96 + rand(-1.5,1.5));
+  }
+  leftPositions.sort(()=>Math.random()-0.5);
+
+  let slotIdx=0;
+  layerConfigs.forEach(layer=>{
+    for(let i=0;i<layer.count;i++){
+      const variant = flowerVariants[Math.floor(Math.random()*flowerVariants.length)];
+      const left = Math.max(1, Math.min(96, leftPositions[slotIdx]));
+      slotIdx++;
+
+      const bottom = rand(layer.bottomRange[0], layer.bottomRange[1]);
+      const sway = rand(layer.swayRange[0], layer.swayRange[1]);
+      const delay = rand(0,3);
+
+      const div = document.createElement('div');
+      div.className='flower';
+      div.style.left = left+'%';
+      div.style.bottom = bottom+'%';
+      div.style.zIndex = layer.z;
+      div.style.opacity = layer.opacity;
+      div.style.transform = `scale(${layer.scale})`;
+      div.style.animationDuration = sway+'s';
+      div.style.animationDelay = '-'+delay+'s';
+      div.innerHTML = variant();
+      flowerField.appendChild(div);
+    }
+  });
+
+  // ---------- falling petals over garden ----------
+  const gardenScreen = document.getElementById('screen-garden');
+  const petalColors = ['#FFC9EC','#D8B8FF','#9FE8FF','#FFE3A6'];
+  for(let i=0;i<10;i++){
+    const p = document.createElement('div');
+    p.className='falling-petal';
+    const sizeP = rand(8,15);
+    p.style.left = rand(2,96)+'%';
+    p.style.setProperty('--drift', rand(-60,60)+'px');
+    p.style.animationDuration = rand(7,13)+'s';
+    p.style.animationDelay = rand(0,10)+'s';
+    p.innerHTML = `<svg width="${sizeP}" height="${sizeP}" viewBox="0 0 32 32"><path d="M16 2C20 8 26 10 26 16C26 22 20 28 16 30C12 28 6 22 6 16C6 10 12 8 16 2Z" fill="${petalColors[i%petalColors.length]}"/></svg>`;
+    gardenScreen.appendChild(p);
+  }
+
+  // ---------- drifting glow motes (firefly-like sparkle) ----------
+  const moteColors = ['#FFF6D6','#D8B8FF','#9FE8FF','#FFC9EC'];
+  for(let i=0;i<16;i++){
+    const m = document.createElement('div');
+    m.className='glow-mote';
+    const sizeM = rand(2,4.5);
+    const color = moteColors[i%moteColors.length];
+    m.style.width = sizeM+'px';
+    m.style.height = sizeM+'px';
+    m.style.left = rand(4,94)+'%';
+    m.style.bottom = rand(8,68)+'%';
+    m.style.background = color;
+    m.style.boxShadow = `0 0 ${sizeM*3}px ${color}`;
+    m.style.animationDuration = rand(3,6)+'s';
+    m.style.animationDelay = '-'+rand(0,5)+'s';
+    gardenScreen.appendChild(m);
+  }
+})();
+</script>
+
+</body>
+</html>
